@@ -13,10 +13,10 @@
 ## Локальний запуск
 
 1. Встанови залежності командою `npm install`.
-2. Скопіюй `.env.example` у `.env.local` у корені проєкту. Після
-   `VITE_PIXABAY_API_KEY=` встав свій
-   [ключ Pixabay](https://pixabay.com/api/docs/#api_search_images).
-3. Запусти `npm run dev` і відкрий адресу, яку покаже Vite.
+2. Запусти `npm run dev` і відкрий адресу, яку покаже Vite.
+
+Ключ Pixabay для навчального проєкту вказано у `src/js/pixabay-api.js`. Для
+запуску не потрібно створювати файл `.env`.
 
 ## Структура
 
@@ -31,6 +31,3 @@
 
 Для перевірки форматування виконай `npx prettier --check src`, для збірки —
 `npm run build`. GitHub Actions публікує зміни з гілки `main` на GitHub Pages.
-Якщо додати секрет репозиторію `VITE_PIXABAY_API_KEY`, він стане доступним у
-браузері відвідувачам статичної сторінки, оскільки вона звертається до Pixabay
-напряму.

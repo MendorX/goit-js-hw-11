@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-let apiKey = import.meta.env.VITE_PIXABAY_API_KEY;
+let apiKey = '59363704-172c03c863e760b836d23c70e';
 
 export function setApiKey(value) {
   apiKey = value;
@@ -9,6 +9,7 @@ export function setApiKey(value) {
 export function hasApiKey() {
   return Boolean(apiKey);
 }
+
 const cache = new Map();
 const DAY = 24 * 60 * 60 * 1000;
 
