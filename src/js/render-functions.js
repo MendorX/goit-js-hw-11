@@ -3,7 +3,10 @@ import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery-link' });
+const lightbox = GLightbox({
+  selector: '.gallery-link',
+  loop: true,
+});
 
 function createCard(image) {
   const {
@@ -22,6 +25,10 @@ function createCard(image) {
   link.className = 'gallery-link';
   link.href = largeImageURL;
   link.dataset.type = 'image';
+  // GLightbox вставляє опис як HTML, тому передаємо теги як звичайний текст.
+  const description = document.createElement('span');
+  description.textContent = tags;
+  link.dataset.description = description.innerHTML;
 
   const photo = document.createElement('img');
   photo.src = webformatURL;
@@ -60,9 +67,11 @@ export function clearGallery() {
 }
 
 export function showLoader() {
-  loader.classList.replace('is-hidden', 'is-visible');
+  loader.classList.remove('is-hidden');
+  loader.classList.add('is-visible');
 }
 
 export function hideLoader() {
-  loader.classList.replace('is-visible', 'is-hidden');
+  loader.classList.remove('is-visible');
+  loader.classList.add('is-hidden');
 }

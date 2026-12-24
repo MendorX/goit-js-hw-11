@@ -43,7 +43,9 @@ form.addEventListener('submit', event => {
   // Пізня відповідь попереднього запиту не повинна змінити нові результати.
   const searchId = ++latestSearch;
   clearGallery();
-  iziToast.destroy();
+  document.querySelectorAll('.iziToast.search-error').forEach(toast => {
+    iziToast.hide({}, toast);
+  });
 
   if (!query) {
     hideLoader();
@@ -51,6 +53,7 @@ form.addEventListener('submit', event => {
   }
 
   if (!hasApiKey()) {
+    hideLoader();
     dialog.showModal();
     return;
   }
