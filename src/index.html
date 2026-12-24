@@ -33,6 +33,33 @@
         Photos from <a href="https://pixabay.com/">Pixabay</a>
       </p>
     </main>
+    <dialog aria-labelledby="access-title">
+      <form method="dialog" class="access">
+        <h2 id="access-title">Connect to Pixabay</h2>
+        <p>
+          Use your
+          <a
+            href="https://pixabay.com/api/docs/#api_search_images"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pixabay API key</a
+          >
+          to search. It is sent only to Pixabay and cleared on refresh.
+        </p>
+        <input
+          aria-label="Pixabay API key"
+          placeholder="Pixabay API key"
+          type="password"
+          autocomplete="off"
+          required
+          autofocus
+        />
+        <div>
+          <button type="button">Cancel</button>
+          <button type="submit">Search</button>
+        </div>
+      </form>
+    </dialog>
 
     <script type="module" src="./main.js"></script>
   </body>

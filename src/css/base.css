@@ -75,3 +75,45 @@ main {
 .form button:focus-visible {
   background-color: #6c8cff;
 }
+
+dialog {
+  width: min(420px, 92vw);
+  color: inherit;
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: rgb(46 47 66 / 45%);
+}
+.access h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.access p {
+  font-size: 14px;
+}
+.access input {
+  font: inherit;
+  width: 100%;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  padding: 8px;
+}
+.access div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.access button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  padding: 8px 16px;
+}
+.access button[type='submit'] {
+  background: #4e75ff;
+  color: white;
+}

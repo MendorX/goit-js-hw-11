@@ -1,6 +1,14 @@
 import axios from 'axios';
 
-const API_KEY = import.meta.env.VITE_PIXABAY_API_KEY;
+let apiKey = import.meta.env.VITE_PIXABAY_API_KEY;
+
+export function setApiKey(value) {
+  apiKey = value;
+}
+
+export function hasApiKey() {
+  return Boolean(apiKey);
+}
 const cache = new Map();
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -13,7 +21,7 @@ export function getImagesByQuery(query) {
   return axios
     .get('https://pixabay.com/api/', {
       params: {
-        key: API_KEY,
+        key: apiKey,
         q: query,
         image_type: 'photo',
         orientation: 'horizontal',
